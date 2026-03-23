@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agentic-quant-fund"
+version = "0.1.0"
+description = "Python-first scaffold for a deterministic micro futures research and paper-trading platform."
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [{ name = "Codex" }]
+dependencies = []
+
+[dependency-groups]
+dev = ["pytest>=7.4,<9"]
+
+[project.optional-dependencies]
+ibkr = ["ib_insync>=0.9,<1.1"]
+
+[project.scripts]
+aqf = "agentic_quant_fund.cli:main"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
